@@ -1,7 +1,10 @@
 package com.ms_carrito.ms_carrito.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 /**
  * Entidad que representa un producto individual agregado dentro del carrito de compras.
@@ -10,6 +13,8 @@ import lombok.Data;
 @Entity
 @Table(name = "items_carrito")
 @Data
+@ToString(exclude = "carrito")
+@EqualsAndHashCode(exclude = "carrito")
 public class ItemCarrito {
 
     /**
@@ -18,6 +23,14 @@ public class ItemCarrito {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    /**
+     * Carrito al que pertenece este ítem.
+     */
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "carrito_id", nullable = false)
+    @JsonIgnore
+    private Carrito carrito;
 
     /**
      * Identificador del producto (vinculado con el microservicio de catálogos).

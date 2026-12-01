@@ -88,6 +88,7 @@ public class CarritoService {
                 );
             }
             ItemCarrito nuevoItem = new ItemCarrito();
+            nuevoItem.setCarrito(carrito);
             nuevoItem.setIdProducto(request.getProductoId());
             nuevoItem.setCantidad(cantidadSolicitada);
             nuevoItem.setPrecioUnitario(request.getPrecioUnitario() != null ? request.getPrecioUnitario() : 0.0);
@@ -125,7 +126,13 @@ public class CarritoService {
         }
 
         if (nuevaCantidad <= 0) {
-            carrito.getItems().removeIf(i -> i.getId() != null && i.getId().equals(itemId));
+            carrito.getItems().removeIf(i -> {
+                boolean coincide = i.getId() != null && i.getId().equals(itemId);
+                if (coincide) {
+                    i.setCarrito(null);
+                }
+                return coincide;
+            });
         } else {
             itemExistente.setCantidad(nuevaCantidad);
             if (request.getPrecioUnitario() != null) {
@@ -148,7 +155,13 @@ public class CarritoService {
         Carrito carrito = carritoRepository.findByUsuarioId(usuarioId)
                 .orElseThrow(() -> new RuntimeException("Carrito no encontrado para el usuario: " + usuarioId));
 
-        carrito.getItems().removeIf(item -> item.getId().equals(itemId));
+        carrito.getItems().removeIf(item -> {
+            boolean coincide = item.getId() != null && item.getId().equals(itemId);
+            if (coincide) {
+                item.setCarrito(null);
+            }
+            return coincide;
+        });
         Carrito carritoGuardado = carritoRepository.save(carrito);
         return mapearADTO(carritoGuardado);
     }
@@ -163,6 +176,7 @@ public class CarritoService {
         Carrito carrito = carritoRepository.findByUsuarioId(usuarioId)
                 .orElseThrow(() -> new RuntimeException("Carrito no encontrado para el usuario: " + usuarioId));
 
+        carrito.getItems().forEach(item -> item.setCarrito(null));
         carrito.getItems().clear();
         Carrito carritoGuardado = carritoRepository.save(carrito);
         return mapearADTO(carritoGuardado);

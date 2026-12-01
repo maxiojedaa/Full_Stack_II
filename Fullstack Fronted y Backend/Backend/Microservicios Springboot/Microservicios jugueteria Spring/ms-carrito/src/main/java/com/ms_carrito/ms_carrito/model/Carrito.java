@@ -30,10 +30,9 @@ public class Carrito {
 
     /**
      * Lista de ítems o productos contenidos dentro del carrito.
-     * Utiliza CascadeType.ALL para que cualquier cambio en los ítems 
+     * Utiliza CascadeType.ALL y orphanRemoval = true para que cualquier cambio en los ítems
      * se guarde o elimine automáticamente junto con el carrito.
      */
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "carrito_id")
+    @OneToMany(mappedBy = "carrito", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ItemCarrito> items = new ArrayList<>();
 }

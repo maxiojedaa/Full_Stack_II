@@ -1,6 +1,6 @@
 -- Base de datos para ms-usuario
-CREATE DATABASE IF NOT EXISTS usuario_db;
-USE usuario_db;-- Limpiar tablas si ya existen
+CREATE DATABASE IF NOT EXISTS usuarios_db;
+USE usuarios_db;-- Limpiar tablas si ya existen
 DROP TABLE IF EXISTS usuario_favoritos;
 DROP TABLE IF EXISTS usuarios;-- Crear la tabla principal de usuarios
 CREATE TABLE usuarios (

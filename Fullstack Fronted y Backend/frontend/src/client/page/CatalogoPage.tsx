@@ -318,17 +318,24 @@ export const CatalogPage = () => {
             {menuAbierto && (
               <div style={{
                 position: 'absolute', right: 0, top: '110%', backgroundColor: '#ffffff',
-                boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)', borderRadius: '8px', width: '220px', padding: '8px 0', zIndex: 1000, border: '1px solid #e2e8f0'
+                boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)', borderRadius: '8px', width: '230px', padding: '8px 0', zIndex: 1000, border: '1px solid #e2e8f0'
               }}>
                 <div style={{ padding: '10px 16px', borderBottom: '1px solid #f1f5f9', marginBottom: '4px' }}>
                   <p style={{ fontSize: '0.85rem', fontWeight: 'bold', color: '#1e293b', margin: 0 }}>{nombreUsuario}</p>
                   <p style={{ fontSize: '0.75rem', color: '#64748b', margin: 0, textOverflow: 'ellipsis', overflow: 'hidden' }}>{emailUsuario}</p>
                 </div>
 
+                <div
+                  onClick={() => { setMenuAbierto(false); navigate('/perfil'); }}
+                  style={{ padding: '10px 16px', cursor: 'pointer', fontSize: '0.875rem', color: '#0f172a', fontWeight: '500', borderBottom: '1px solid #f1f5f9' }}
+                >
+                  👤 Mi Perfil y Compras
+                </div>
+
                 {esAdmin && (
                   <div
                     onClick={() => { setMenuAbierto(false); navigate('/admin'); }}
-                    style={{ padding: '10px 16px', cursor: 'pointer', fontSize: '0.875rem', color: '#0f172a', fontWeight: '500' }}
+                    style={{ padding: '10px 16px', cursor: 'pointer', fontSize: '0.875rem', color: '#0f172a', fontWeight: '500', borderBottom: '1px solid #f1f5f9' }}
                   >
                     ⚙️ Panel de Administración
                   </div>
