@@ -167,7 +167,7 @@ class UsuarioApiIntegrationTest {
         assertThat(api.datos().at("/components/securitySchemes/bearerAuth/type").asText()).isEqualTo("http");
         int operaciones = 0;
         for (JsonNode path : api.datos().get("paths")) operaciones += path.size();
-        assertThat(operaciones).isEqualTo(7);
+        assertThat(operaciones).isEqualTo(8);
         HttpResponse<String> ui = client.send(HttpRequest.newBuilder(
                 URI.create("http://localhost:" + port + "/swagger-ui/index.html")).GET().build(),
                 HttpResponse.BodyHandlers.ofString());
